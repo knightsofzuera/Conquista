@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conquista 26 · Guía de Hazañas</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: rgba(11, 14, 20, 0.16);
+    --surface-hover: #1c2331;
+    --border: #263042;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #f5b942;
+    --accent-soft: rgba(245, 185, 66, 0.14);
+    --blue: #58a6ff;
+    --blue-soft: rgba(88, 166, 255, 0.14);
+    --green: #3fb950;
+    --green-soft: rgba(63, 185, 80, 0.14);
+    --purple: #bc8cff;
+    --purple-soft: rgba(188, 140, 255, 0.14);
+    --red: #ff7b72;
+    --red-soft: rgba(255, 123, 114, 0.14);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(180deg, rgba(11, 14, 20, 0.42) 0%, rgba(11, 14, 20, 0.56) 55%, rgba(11, 14, 20, 0.72) 100%),
+      url("data:image/avif;base64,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");
+    background-size: cover;
+    background-position: center 22%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--text);
+    line-height: 1.55;
+    padding: 20px 16px 60px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: rgba(11, 14, 20, 0.18);
+    backdrop-filter: blur(2px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  header .title-block p {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    color: #c2cbd6;
+  }
+
+  header .stats-pill {
+    background: rgba(11, 14, 20, 0.20);
+    backdrop-filter: blur(6px);
+  }
+
+  .title-block h1 {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+
+  .title-block p {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .stats-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stats-pill strong {
+    color: var(--green);
+  }
+
+  .controls {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: rgba(11, 14, 20, 0.22);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0b0e14;
+    border-color: var(--accent);
+  }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--blue);
+  }
+
+  .toggle-pending {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .toggle-pending input {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+  }
+
+  .sector-section {
+    margin-bottom: 28px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .sector-section.hidden {
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sector-header h2 {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    font-size: 1.25rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sector-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .note-banner {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: #f8d486;
+  }
+
+  .feats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .feat-card {
+    background: var(--surface);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .feat-card:hover {
+    border-color: #3a4863;
+  }
+
+  .feat-card.completed {
+    border-color: rgba(63, 185, 80, 0.35);
+    background: linear-gradient(180deg, rgba(63, 185, 80, 0.05) 0%, var(--surface) 100%);
+  }
+
+  .feat-card.hidden-by-filter {
+    display: none;
+  }
+
+  .feat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .feat-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .tag {
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .tag-pdw {
+    background: var(--purple-soft);
+    color: var(--purple);
+    border: 1px solid rgba(188, 140, 255, 0.3);
+  }
+
+  .tag-done {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(63, 185, 80, 0.3);
+    cursor: pointer;
+  }
+
+  .tag-pending {
+    background: rgba(139, 148, 158, 0.12);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .feat-body {
+    font-size: 0.88rem;
+    color: #c9d1d9;
+  }
+
+  .feat-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .feat-body li {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .feat-body li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: bold;
+  }
+
+  .feat-note {
+    font-size: 0.83rem;
+    color: var(--accent);
+    background: rgba(245, 185, 66, 0.08);
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  .boss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .boss-box {
+    background: rgba(11, 14, 20, 0.18);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+
+  .boss-box h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .boss-box.miniboss h3 {
+    color: var(--blue);
+  }
+
+  .boss-box.finalboss h3 {
+    color: var(--red);
+  }
+
+  .boss-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+  }
+
+  .boss-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .status-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .status-toggle.done {
+    background: var(--green-soft);
+    border-color: rgba(63, 185, 80, 0.4);
+    color: var(--green);
+  }
+
+  .status-toggle.unknown {
+    background: var(--red-soft);
+    border-color: rgba(255, 123, 114, 0.4);
+    color: var(--red);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>Conquista 26 · Guía de Hazañas</h1>
+      <p>Referencia rápida por sectores, escuadrones recomendados y jefes</p>
+    </div>
+    <div class="stats-pill">
+      <span>Progreso marcado: <strong id="progress-counter">0 / 0</strong></span>
+      <button onclick="resetProgress()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;text-decoration:underline;">Reiniciar</button>
+    </div>
+  </header>
+
+  <div class="controls" style="flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+    <div class="filter-tabs" id="sector-tabs">
+      <button class="tab-btn active" data-sector="all">Todos</button>
+      <button class="tab-btn" data-sector="global">Globales</button>
+      <button class="tab-btn" data-sector="sector1">Sector 1</button>
+      <button class="tab-btn" data-sector="sector2">Sector 2</button>
+      <button class="tab-btn" data-sector="sector3">Sector 3</button>
+      <button class="tab-btn" data-sector="sector4">Sector 4</button>
+      <button class="tab-btn" data-sector="sector5">Sector 5</button>
+    </div>
+    <label class="toggle-pending">
+      <input type="checkbox" id="only-pending">
+      Solo pendientes
+    </label>
+  </div>
+
+  <!-- GLOBALES -->
+  <section class="sector-section" data-sector="global">
+    <div class="sector-header">
+      <h2>Hazañas Globales <span class="sector-badge">Todas</span></h2>
+    </div>
+
+    <div class="note-banner">
+      <strong>Nota Disco 50PDW:</strong> Con Padawan Obi-Wan teniendo más del 50% de estamina haciendo una habilidad especial.
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="g-1">
+        <div class="feat-top">
+          <div class="feat-title">Derrota a 250 enemigos en el camino de Oz</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Progreso acumulativo a lo largo de toda la Conquista.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-2">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Preparado (Prepared) 100 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Líder:</strong> Dash Rendar.</li>
+            <li><strong>Básicos:</strong> Joven Han Solo.</li>
+            <li><strong>Especiales:</strong> Joven Han Solo, Joven Lando.</li>
+            <li><strong>Pasivas:</strong> Jaxxon, L3-37, Qi’ra, Joven Lando, Vandor Chewbacca.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-3">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Tenacidad (Tenacity Up) 100 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>JML 2ª esp., Kelleran Beq (pasiva condicionada), Padawan Obi-Wan, Shaak Ti (1ª esp. sobre apoyos o sanadores) y Gran Maestro Yoda reparte.</li>
+            <li>Ahsoka 2ª esp., Ezra (Espectro) pasiva, Hera Syndulla pasiva.</li>
+            <li>Gran Inquisidor 2ª especial con 6 purgas.</li>
+            <li>Amidala, MQG, Pdw, Yoda , Shaak Ti.</li>
+            <li>Revan, Yoda, Bastila, Jolee, Shaak Ti.</li>
+            <li>Cere Junda, Cal Kestis (Poncho), KRU, Malicos y Fulcrum.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 20 batallas con escuadrón completo de Nueva República</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Todos los miembros del equipo deben tener la etiqueta <em>Nueva República</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-5">
+        <div class="feat-top">
+          <div class="feat-title">Gana 20 batallas con Soldado de Asalto (Prototipo) sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>También aparece como requisito en el Boss del Sector 3.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-6">
+        <div class="feat-top">
+          <div class="feat-title">Completa 1 batalla con consumible: Complemento de enfriamiento</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Relacionada con la hazaña anterior de Soldado de Asalto (Prototipo).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-7">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Entrenamiento del Maestro Oscuro 30 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Voz en auge:</strong> 2ª especial y pasivas.</li>
+          </ul>
+          <div class="feat-note">En Sector 2 tendrás que hacer batallas con Siths, aprovecha ahí.<br>En Sector 3 tendrás que hacer batallas con Yoda oscuro como hazaña.</div>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-8">
+        <div class="feat-top">
+          <div class="feat-title">Intenta invocar aliados para asistir con Voz Retumbante 60 veces (consumible anterior, Voz en auge)</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Equipa el disco/consumible y acumula intentos de llamar a aliados a asistir.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 1 -->
+  <section class="sector-section" data-sector="sector1">
+    <div class="sector-header">
+      <h2>Sector 1 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s1-1">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Precisión (Accuracy Up) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Con la 3ª habilidad del Bombardero Gungan.</li>
+            <li>JML, Bastila Shan (2ª a Yoda que reparte), Cere (básico), Padawan Obi-Wan: dar asistencias a Cere y PDW especiales y Yoda repartiendo <span style="color: var(--accent); font-weight: 600;">vs Mandalorianos de Carth Onasi (hecho en una batalla).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s1-2">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Desmoralizado (Demoralized) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>El Extraño (The Stranger):</strong> cuando derrotas a un enemigo que no sea Leyenda, 2ª especial (chunga de hacer).</li>
+            <li><strong>Yoda oscuro:</strong> todos los aliados Sith con un Gungan de líder y contra enemigos que no sean Leyendas.</li>
+            <li><strong>Vader quemado:</strong> solo si está Anakin en el equipo contrario.</li>
+            <li><strong>Moff Gideon:</strong> pasiva al empezar la batalla se lo pone a todos los enemigos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s1-3">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con Mara Jade Skywalker sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Asegúrate de que llegue viva al final del combate.</li>
+            <li>Aprovechad para hacer un equipo Nueva Republica para hazaña Global</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s1-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con escuadrón completo de Mercenarios</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Equipo completo con etiqueta <em>Mercenario</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 1</h3>
+        <div class="boss-item" data-id="s1-mb1">
+          <span>Gana con Cobb Vanth en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s1-mb2">
+          <span>Gana con Ranger Adelphi sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 1</h3>
+        <div class="boss-item" data-id="s1-b1">
+          <span>Gana con un escuadrón completo BSI</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s1-b2">
+          <span>Gana con Cad Bane y Aurra Sing sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 2 -->
+  <section class="sector-section" data-sector="sector2">
+    <div class="sector-header">
+      <h2>Sector 2 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s2-1">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con escuadrón completo de unidades Sith</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>5 unidades con etiqueta <em>Sith</em>.</li>
+          </ul>
+          <div class="feat-note">Aprovecha para avanzar simultáneamente en la hazaña global de Entrenamiento del Maestro Oscuro.</div>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s2-2">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Plaga (Plague) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Líder Madre Talzin 1ª especial y después básicos; Merrin 1ª, 2ª y 3ª si derrota algún enemigo. Probad en Mini Boss o Boss para tener más tiempo y poned un tanque potente (Malak, Malgus) para aguantar más.</li>
+            <li><strong>Equipo 1:</strong> JML, Wat Tambor, Talzin, Merrin y Zombi.</li>
+            <li><strong>Equipo 2:</strong> Talzin, Daka, Merrin, Zombi y Asajj en nodo bonus contra Mon Mothma en auto dirigido.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s2-3">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Reducción de Velocidad (Speed Down) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Cal Kestis (Poncho) básica y 3ª, 50PDW, CLS básico, Reina Amidala 2ª, Night Trooper (si tiene plaga usando básico), Bastila Caída, Gungans (Boss Nass), Nute Gunray 2ª, Hunter Mercenario 1ª.</li>
+            <li><strong>Equipo:</strong> Reina Amidala, Maestro Qui-Gon, Padawan Obi-Wan + República Galáctica.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s2-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con Starkiller (Prototipo) sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Mantén vivo a Starkiller (Prototipo) al finalizar la batalla.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 2</h3>
+        <div class="boss-item" data-id="s2-mb1">
+          <span>Gana con un escuadrón completo de Lado Luminoso</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s2-mb2">
+          <span>Gana con Jaxxon sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 2</h3>
+        <div class="boss-item" data-id="s2-b1">
+          <span>Gana con el Comandante Nieves sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s2-b2">
+          <span>Gana con Asesina Sith y Merodeador Sith en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 3 -->
+  <section class="sector-section" data-sector="sector3">
+    <div class="sector-header">
+      <h2>Sector 3 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s3-1">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Bloqueo de Habilidades (Ability Block) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Imperio:</strong> Palpatine / Darth Vader (básico y 1ª) / Tarkin / Mara Jade / Thrawn.</li>
+            <li><strong>Sith:</strong> Bastila Caída 1ª, Malgus 2ª, Traya 2ª, Dooku 1ª, Lord Vader 3ª.</li>
+            <li><strong>Krennic líder:</strong> Thrawn, Darth Vader, Piloto Caza TIE + tanque (pasiva líder si el enemigo está atenuado y recibe crítico).</li>
+            <li><strong>Inquisidores:</strong> Gran Inquisidor 2ª, 8º Hermano 3ª (+3 purgas) y 7ª Hermana 2ª (+2 purgas).</li>
+            <li><strong>Jedi:</strong> JML, Mace Windu, Viejo Ben, Guardia y Bastila.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s3-2">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Inmunidad a Potenciadores (Buff Immunity) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>JML, Caballero Jedi Luke, Bastila 1ª y 2ª esp. + Satele y Shaak Ti.</li>
+            <li>Equipo General Grievous con B2 (o equipo Separatista con B2).</li>
+            <li>Vader, Maul, Piloto TIE, Piett y Tarkin.</li>
+            <li>Leia, Cassian, ROLO, Capitán Rex y Mon Mothma.</li>
+            <li>Reina Amidala, PDW, MQG, Yoda + 1.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s3-3">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir “En fuga” 30 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Grogu y Anzellanos 2ª especial; el resto de Nueva República en pasiva, y Carson Teva líder cuando los Nueva República contraatacan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s3-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con Yoda (Visión del Lado Oscuro) sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Aprovecha para avanzar simultáneamente en la hazaña global de <em>Entrenamiento del Maestro Oscuro</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 3</h3>
+        <div class="boss-item" data-id="s3-mb1">
+          <span>Gana con Leia (Jedi) en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s3-mb2">
+          <span>Gana con Baylan Skoll en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 3</h3>
+        <div class="boss-item" data-id="s3-b1">
+          <span>Gana con Soldado Asalto (Prototipo) sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s3-b2">
+          <span>Gana con Mando y Grogu en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 4 -->
+  <section class="sector-section" data-sector="sector4">
+    <div class="sector-header">
+      <h2>Sector 4 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s4-1">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Cegar (Blind) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Jabba el Hutt.</li>
+            <li>Ben Solo 1ª esp., Caballero Jedi Luke 1ª esp., Chewpio (Mochis) 1ª esp.</li>
+            <li>Ezra 1ª esp., Hera Syndulla 1ª esp.</li>
+            <li>JML, Chewpio 1ª esp., Wat Tambor, Caballero Jedi Luke + 1.</li>
+            <li>Jar Jar pasiva (Gungans).</li>
+            <li>Malgus, Malak, Wat Tambor, Chewpio, IG-12 y Grogu (hecho en 2 batallas).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s4-2">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Daño Crítico (Critical Damage Up) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Personajes clave:</strong> 50PDW, MQG 3ª, Han Solo 3ª, CAT 3ª, Yoda (pasiva y reparte), Dash (pasiva), Reva 3ª, Gran Inquisidor 2ª.</li>
+            <li><strong>Equipo 1:</strong> Reina Amidala, MQG, PDW, Yoda y Kelleran Beq.</li>
+            <li><strong>Equipo 2:</strong> Dark Moff Gideon, Enoch 1ª, Peridea, Night Trooper 3ª, Soldado Explorador.</li>
+            <li><strong>Equipo 3:</strong> JML, 50PDW, Revan, Yoda, Ermitaño Yoda.</li>
+            <li><strong>Equipo 4:</strong> Dash, Han, Chewbacca, Vandor, IG-88.</li>
+            <li><strong>Equipo 5:</strong> Rey, Cal Kestis, Dash, 50R-T y Ben Solo (haces 3 hazañas a la vez).</li>
+            <li><strong>Equipo 6 y 7:</strong> CLS / Gungans.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s4-3">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Réplica (Riposte) 25 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Conde Dooku 2ª esp., Cal Kestis especial defensa, Omega Fugitiva 2ª esp., Batcher 1ª esp. (bloquea habilidad), Maestro Jedi Mace Windu, Shin Hati 2ª esp., Ezra 1ª esp. (si todos son Espectros).</li>
+            <li><strong>Remesa Nueva:</strong> En nodo bonus de Mon Mothma, 2ª esp. de Omega con consumible de refrigeración sale rápido (no ganar si usas el consumible para conservarlo).</li>
+            <li><strong>Remesa Vieja:</strong> Sustituyendo a Omega por Omega Fugitiva, preferible con consumible de enfriamiento (Echo debe ser muy rápido; cambiar mods por los de Leyendas si hace falta).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s4-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con El Ronin sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Acompáñalo con Yoda oscuro para seguir sumando progreso en las hazañas globales.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 4</h3>
+        <div class="boss-item" data-id="s4-mb1">
+          <span>Gana con Embo y Keibu en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s4-mb2">
+          <span>Gana con Droide B1 mercenario en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 4</h3>
+        <div class="boss-item" data-id="s4-b1">
+          <span>Gana con un escuadrón completo de Antigua República</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s4-b2">
+          <span>Gana con un escuadrón completo de Mandalorianos</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 5 -->
+  <section class="sector-section" data-sector="sector5">
+    <div class="sector-header">
+      <h2>Sector 5 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s5-1">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Hemorragia (Bleed) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Básicos:</strong> Embo y Keibu, Spidermaul, Rotta el Hutt.</li>
+            <li><strong>Especiales:</strong> Batcher 2ª esp., Darth Jar Jar 2ª esp., Spidermaul (ambas especiales), Rotta 2ª esp., El Ronin.</li>
+            <li><strong>Pasiva:</strong> Brutus.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s5-2">
+        <div class="feat-top">
+          <div class="feat-title">Gana 20 batallas con al menos 1 Luminoso y 1 Oscuro sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>No hay más palabras, señorías.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s5-3">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Potencia (Potency Up) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Mon Mothma líder, C-3PO 2ª, Kyle Katarn 2ª, Viejo Ben 1ª, Capitán Rex 1ª.</li>
+            <li>JML con Viejo Ben usando básica, Kyle Katarn 2ª, C-3PO 2ª.</li>
+            <li>Remesa Vieja.</li>
+            <li>Geonosianos.</li>
+            <li>Reina Amidala, PDW, MQG, Yoda + C-3PO especial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s5-4">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Destino Compartido (Shared Fate) 10 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Starkiller (Prototipo):</strong> 1ª habilidad especial.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 5</h3>
+        <div class="boss-item" data-id="s5-mb1">
+          <span>Gana con escuadrón completo de Remesa Mala</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s5-mb2">
+          <span>Gana con escuadrón completo del Lado Oscuro</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 5</h3>
+        <div class="boss-item" data-id="s5-b1">
+          <span>Gana con Darth Jar Jar en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s5-b2">
+          <span>Gana con Rotta el Hutt en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="empty-state" id="empty-state">
+    No se encontraron hazañas que coincidan con tu búsqueda o filtro actual.
+  </div>
+
+  <footer style="color: #38bdf8; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.3px;">
+    ✦ Frecuencia Segura Establecida • Knights of Zuera
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.sector-section');
+  const onlyPendingCheckbox = document.getElementById('only-pending');
+  const emptyState = document.getElementById('empty-state');
+
+  let activeSector = 'all';
+
+  function loadSavedState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('conquista26_state') || '{}');
+      document.querySelectorAll('.feat-card').forEach(card => {
+        const id = card.dataset.id;
+        if (saved[id] !== undefined) {
+          setCardDone(card, saved[id]);
+        }
+      });
+      document.querySelectorAll('.boss-item').forEach(item => {
+        const id = item.dataset.id;
+        if (saved[id]) {
+          const btn = item.querySelector('.status-toggle');
+          btn.textContent = saved[id].text;
+          btn.className = 'status-toggle ' + saved[id].cls;
+        }
+      });
+    } catch (e) {}
+    updateCounter();
+  }
+
+  function saveState() {
+    try {
+      const state = {};
+      document.querySelectorAll('.feat-card').forEach(card => {
+        state[card.dataset.id] = card.classList.contains('completed');
+      });
+      document.querySelectorAll('.boss-item').forEach(item => {
+        const btn = item.querySelector('.status-toggle');
+        state[item.dataset.id] = {
+          text: btn.textContent,
+          cls: btn.classList.contains('done') ? 'done' : (btn.classList.contains('unknown') ? 'unknown' : '')
+        };
+      });
+      localStorage.setItem('conquista26_state', JSON.stringify(state));
+    } catch (e) {}
+    updateCounter();
+  }
+
+  function setCardDone(card, isDone) {
+    const tag = card.querySelector('.tag-done, .tag-pending');
+    if (isDone) {
+      card.classList.add('completed');
+      tag.className = 'tag tag-done';
+      tag.textContent = '✔ Hecha';
+    } else {
+      card.classList.remove('completed');
+      tag.className = 'tag tag-pending';
+      tag.textContent = 'Pendiente';
+    }
+  }
+
+  function toggleCard(el) {
+    const card = el.closest('.feat-card');
+    setCardDone(card, !card.classList.contains('completed'));
+    saveState();
+    applyFilters();
+  }
+
+  function cycleBoss(btn) {
+    if (btn.classList.contains('done')) {
+      btn.className = 'status-toggle';
+      btn.textContent = 'Pendiente';
+    } else {
+      btn.className = 'status-toggle done';
+      btn.textContent = '✔';
+    }
+    saveState();
+    applyFilters();
+  }
+
+  function resetProgress() {
+    localStorage.removeItem('conquista26_state');
+    location.reload();
+  }
+
+  function updateCounter() {
+    const total = document.querySelectorAll('.feat-card').length + document.querySelectorAll('.boss-item').length;
+    const doneCards = document.querySelectorAll('.feat-card.completed').length;
+    const doneBosses = document.querySelectorAll('.boss-item .status-toggle.done').length;
+    document.getElementById('progress-counter').textContent = `${doneCards + doneBosses} / ${total}`;
+  }
+
+  function applyFilters() {
+    const onlyPending = onlyPendingCheckbox.checked;
+    let visibleSections = 0;
+
+    sections.forEach(sec => {
+      const secName = sec.dataset.sector;
+      const sectorMatch = (activeSector === 'all' || activeSector === secName);
+
+      if (!sectorMatch) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      let visibleItemsInSec = 0;
+
+      sec.querySelectorAll('.feat-card').forEach(card => {
+        const isDone = card.classList.contains('completed');
+        const matchesPending = !onlyPending || !isDone;
+
+        if (matchesPending) {
+          card.classList.remove('hidden-by-filter');
+          visibleItemsInSec++;
+        } else {
+          card.classList.add('hidden-by-filter');
+        }
+      });
+
+      sec.querySelectorAll('.boss-item').forEach(item => {
+        const isDone = item.querySelector('.status-toggle').classList.contains('done');
+        const matchesPending = !onlyPending || !isDone;
+
+        if (matchesPending) {
+          item.style.display = 'flex';
+          visibleItemsInSec++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (visibleItemsInSec > 0) {
+        sec.classList.remove('hidden');
+        visibleSections++;
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+
+    emptyState.style.display = visibleSections === 0 ? 'block' : 'none';
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSector = btn.dataset.sector;
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  onlyPendingCheckbox.addEventListener('change', applyFilters);
+
+  loadSavedState();
+</script>
+</body>
+</html>
