@@ -1,6 +1,7 @@
 (() => {
   const IMAGE_FOLDER = "./imagenes";
   const EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
+  const ASSET_VER = String(window.CONQUISTA_ASSET_VER || "").trim();
 
   // IDs válidos en minúsculas y con guion: g-1..g-8 y s1-1..s5-4
   const VALID_IDS = new Set([
@@ -9,6 +10,12 @@
       Array.from({ length: 4 }, (_, f) => `s${s + 1}-${f + 1}`)
     ).flat(),
   ]);
+
+  function withAssetVersion(url) {
+    if (!ASSET_VER) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}v=${encodeURIComponent(ASSET_VER)}`;
+  }
 
   const style = document.createElement("style");
   style.textContent = `
@@ -163,7 +170,8 @@
       return;
     }
 
-    const url = `${IMAGE_FOLDER}/${id}.${EXTENSIONS[extIndex]}`;
+    const baseUrl = `${IMAGE_FOLDER}/${id}.${EXTENSIONS[extIndex]}`;
+    const url = withAssetVersion(baseUrl);
     const probe = new Image();
 
     probe.onload = () => {
