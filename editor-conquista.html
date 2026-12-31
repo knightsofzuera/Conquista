@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Conquista 26 · Knights of Zuera</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="./imagenes/icono.png">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: rgba(14, 19, 29, 0.94);
+      --input: #070a0f;
+      --border: #263042;
+      --accent: #f5b942;
+      --blue: #58a6ff;
+      --green: #3fb950;
+      --purple: #bc8cff;
+      --red: #ff7b72;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(11, 14, 20, 0.84), rgba(11, 14, 20, 0.94)),
+        url("./imagenes/fondo26.avif") center center / cover fixed no-repeat,
+        var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+    @media (max-width: 880px) { .wrap { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.2rem; color: var(--accent); }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button {
+      background: #162236;
+      color: var(--text);
+      border: 1px solid var(--blue);
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-green { background: #133222; border-color: var(--green); }
+    .btn-amber { background: #3b2a0c; border-color: var(--accent); color: #fde68a; }
+    .btn-red { background: #3c1719; border-color: var(--red); }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { min-height: 76px; resize: vertical; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 4px; }
+
+    .mode-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .mode-tab { flex: 1; text-align: center; background: var(--input); border-color: var(--border); }
+    .mode-tab.active { background: var(--accent); color: #0b0e14; border-color: var(--accent); }
+
+    .list { max-height: 66vh; overflow: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--input);
+      border: 1px solid rgba(38, 48, 66, 0.9);
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .item-btn.active { border-color: var(--accent); background: #1a2130; }
+    .small { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+
+    .fmt-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .fmt-toolbar .fmt-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .fmt-color-presets {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .fmt-swatch {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+    .fmt-swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.12);
+    }
+    .fmt-color-input {
+      width: 34px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .line-row { display: flex; gap: 6px; margin-bottom: 6px; }
+    .line-row input { flex: 1; }
+    .status-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="panel">
+    <h1>Editor Conquista 26</h1>
+    <div class="bar">
+      <button class="btn-green" type="button" onclick="newEntry()">+ Entrada</button>
+      <button class="btn-amber" type="button" onclick="downloadJS()">Descargar datos-textos.js</button>
+      <button type="button" onclick="saveDirect()">Guardar directo</button>
+    </div>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="tabItems" onclick="switchMode('items')">Hazañas / Jefes</button>
+      <button type="button" class="mode-tab" id="tabMeta" onclick="switchMode('meta')">Meta y Lore</button>
+    </div>
+
+    <div id="itemsSidebar">
+      <div class="grid-2" style="margin-bottom:8px;">
+        <select id="filterSector" onchange="renderList()">
+          <option value="">Todos los sectores</option>
+          <option value="global">Global</option>
+          <option value="sector1">Sector 1</option>
+          <option value="sector2">Sector 2</option>
+          <option value="sector3">Sector 3</option>
+          <option value="sector4">Sector 4</option>
+          <option value="sector5">Sector 5</option>
+        </select>
+        <input id="search" placeholder="Buscar ID o texto..." oninput="renderList()">
+      </div>
+      <div id="list" class="list"></div>
+    </div>
+  </aside>
+
+  <main class="panel">
+    <!-- EDITOR DE HAZAÑAS / JEFES -->
+    <div id="itemEditor">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2 id="formTitle" style="margin:0; font-size:1.05rem; color:var(--accent);">Selecciona o crea una entrada</h2>
+        <button class="btn-red" type="button" onclick="deleteCurrent()">Borrar</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="fId">ID (ej. g-1, s1-2, s3-mb2)</label>
+          <input id="fId" placeholder="s1-5">
+        </div>
+        <div>
+          <label for="fKind">Tipo</label>
+          <select id="fKind" onchange="syncKindFields()">
+            <option value="feat">Hazaña (feat)</option>
+            <option value="miniboss">Mini Boss (miniboss)</option>
+            <option value="boss">Boss (boss)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="fSector">Sector</label>
+          <select id="fSector">
+            <option value="global">global</option>
+            <option value="sector1">sector1</option>
+            <option value="sector2">sector2</option>
+            <option value="sector3">sector3</option>
+            <option value="sector4">sector4</option>
+            <option value="sector5">sector5</option>
+          </select>
+        </div>
+        <div id="pdwWrap">
+          <label for="fPdw">Etiqueta 50PDW</label>
+          <select id="fPdw">
+            <option value="false">No</option>
+            <option value="true">Sí (50PDW)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="featFields">
+        <label for="fTitle">Título de la hazaña</label>
+        <input id="fTitle" placeholder="Ej. Obtén Aumento de Precisión 50 veces">
+
+        <div class="fmt-toolbar" id="fmtToolbar">
+          <span class="fmt-label">Formato:</span>
+          <button type="button" onmousedown="event.preventDefault()" onclick="wrapSelection('strong')">&lt;strong&gt;</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="wrapSelection('box')">Marco resaltado</button>
+          <span class="fmt-color-presets" title="Colores rápidos">
+            <button type="button" class="fmt-swatch active" data-color="#f5b942" style="background:#f5b942" onmousedown="event.preventDefault()" onclick="setFormatColor('#f5b942', this)"></button>
+            <button type="button" class="fmt-swatch" data-color="#58a6ff" style="background:#58a6ff" onmousedown="event.preventDefault()" onclick="setFormatColor('#58a6ff', this)"></button>
+            <button type="button" class="fmt-swatch" data-color="#3fb950" style="background:#3fb950" onmousedown="event.preventDefault()" onclick="setFormatColor('#3fb950', this)"></button>
+            <button type="button" class="fmt-swatch" data-color="#bc8cff" style="background:#bc8cff" onmousedown="event.preventDefault()" onclick="setFormatColor('#bc8cff', this)"></button>
+            <button type="button" class="fmt-swatch" data-color="#ff7b72" style="background:#ff7b72" onmousedown="event.preventDefault()" onclick="setFormatColor('#ff7b72', this)"></button>
+          </span>
+          <input type="color" id="fmtColor" class="fmt-color-input" value="#f5b942" title="Elegir color" oninput="setFormatColor(this.value)">
+        </div>
+
+        <label>Viñetas / escuadrones (admite HTML básico como &lt;strong&gt;)</label>
+        <div id="bulletsBox"></div>
+        <button type="button" style="margin-top:6px;" onclick="addBullet('')">+ Añadir viñeta</button>
+
+        <label for="fNote">Nota destacada (opcional, admite &lt;br&gt;)</label>
+        <textarea id="fNote" placeholder="Ej. Aprovecha en el Sector 2..."></textarea>
+
+        <label for="fVideoUrl">URL de vídeo (opcional)</label>
+        <input id="fVideoUrl" placeholder="https://youtu.be/...">
+      </div>
+
+      <div id="bossFields" class="hidden">
+        <label for="fLabel">Texto del jefe</label>
+        <input id="fLabel" placeholder="Ej. Gana con Cobb Vanth en tu escuadrón">
+      </div>
+
+      <div class="bar" style="margin-top:16px;">
+        <button class="btn-green" type="button" onclick="applyItemForm()">Aplicar cambios</button>
+      </div>
+    </div>
+
+    <!-- EDITOR DE META Y LORE -->
+    <div id="metaEditor" class="hidden">
+      <h2 style="margin:0 0 8px; font-size:1.05rem; color:var(--accent);">Metadatos y Lore (CONQUISTA_TEXTOS_META)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="mEvent">Evento</label>
+          <input id="mEvent">
+        </div>
+        <div>
+          <label for="mVersion">Versión</label>
+          <input id="mVersion">
+        </div>
+      </div>
+
+      <label for="mPdwNote">Nota Disco 50PDW (Globales)</label>
+      <textarea id="mPdwNote"></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label for="mEpisode">Episodio / Crawl</label>
+          <input id="mEpisode">
+        </div>
+        <div>
+          <label for="mTitle">Título del Crawl (usa salto de línea para &lt;br&gt;)</label>
+          <textarea id="mTitle"></textarea>
+        </div>
+      </div>
+
+      <label for="mIntro">Intro (usa salto de línea para &lt;br&gt;)</label>
+      <textarea id="mIntro"></textarea>
+
+      <label for="mParagraphs">Párrafos del Crawl (un párrafo por línea)</label>
+      <textarea id="mParagraphs" style="min-height:170px;"></textarea>
+
+      <div class="bar" style="margin-top:16px;">
+        <button class="btn-green" type="button" onclick="applyMetaForm()">Aplicar Meta y Lore</button>
+      </div>
+    </div>
+
+    <div class="status-note" id="statusNote">Cargado desde ./datos-textos.js.</div>
+  </main>
+</div>
+
+<script src="./datos-textos.js"></script>
+<script>
+  let meta = structuredClone(window.CONQUISTA_TEXTOS_META || {
+    event: "Conquista 26",
+    version: "26.3",
+    updatedAt: new Date().toISOString().slice(0, 10),
+    pdwNote: "",
+    lore: { intro: "", episode: "", title: "", paragraphs: [] }
+  });
+  let entries = Object.entries(structuredClone(window.CONQUISTA_TEXTOS || {}));
+  let currentKey = entries.length ? entries[0][0] : "";
+  let fileHandle = null;
+
+  let lastEditableEl = null;
+  let selectedFormatColor = "#f5b942";
+
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if (el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type === "text"))) {
+      if (el.id === "search" || el.id === "fmtColor") return;
+      lastEditableEl = el;
+    }
+  });
+
+  function setFormatColor(hex, swatchBtn = null) {
+    selectedFormatColor = hex;
+    document.getElementById("fmtColor").value = hex;
+    document.querySelectorAll(".fmt-swatch").forEach(btn => {
+      btn.classList.toggle("active", swatchBtn ? btn === swatchBtn : btn.dataset.color?.toLowerCase() === hex.toLowerCase());
+    });
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || "#f5b942").replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean;
+    const num = parseInt(full, 16);
+    if (Number.isNaN(num)) return `rgba(245, 185, 66, ${alpha})`;
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function wrapSelection(mode) {
+    const el = lastEditableEl;
+    if (!el || !document.contains(el)) {
+      setStatus("Haz clic primero dentro de una viñeta o nota y selecciona texto.");
+      return;
+    }
+
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    const value = el.value;
+    const selected = value.slice(start, end);
+
+    let openTag = "<strong>";
+    let closeTag = "</strong>";
+
+    if (mode === "box") {
+      const color = selectedFormatColor;
+      const bg = hexToRgba(color, 0.14);
+      const border = hexToRgba(color, 0.42);
+      openTag = `<span style="display:inline-block;background:${bg};border:1px solid ${border};color:${color};padding:4px 10px;border-radius:8px;">`;
+      closeTag = "</span>";
+    }
+
+    const replacement = `${openTag}${selected}${closeTag}`;
+    el.value = value.slice(0, start) + replacement + value.slice(end);
+    el.focus();
+
+    if (selected.length > 0) {
+      el.setSelectionRange(start, start + replacement.length);
+    } else {
+      const cursor = start + openTag.length;
+      el.setSelectionRange(cursor, cursor);
+    }
+  }
+
+  function escapeAttr(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function escapeHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = s || "";
+    return d.innerHTML;
+  }
+
+  function setStatus(msg) {
+    document.getElementById("statusNote").textContent = msg;
+  }
+
+  function switchMode(mode) {
+    const isMeta = mode === "meta";
+    document.getElementById("tabItems").classList.toggle("active", !isMeta);
+    document.getElementById("tabMeta").classList.toggle("active", isMeta);
+    document.getElementById("itemsSidebar").classList.toggle("hidden", isMeta);
+    document.getElementById("itemEditor").classList.toggle("hidden", isMeta);
+    document.getElementById("metaEditor").classList.toggle("hidden", !isMeta);
+    if (isMeta) loadMetaForm();
+  }
+
+  function syncKindFields() {
+    const kind = document.getElementById("fKind").value;
+    const isFeat = kind === "feat";
+    document.getElementById("featFields").classList.toggle("hidden", !isFeat);
+    document.getElementById("pdwWrap").classList.toggle("hidden", !isFeat);
+    document.getElementById("bossFields").classList.toggle("hidden", isFeat);
+  }
+
+  function addBullet(value = "") {
+    const row = document.createElement("div");
+    row.className = "line-row";
+    row.innerHTML = `<input value="${escapeAttr(value)}" placeholder="Texto de viñeta..."><button class="btn-red" type="button" onclick="this.parentElement.remove()">✕</button>`;
+    document.getElementById("bulletsBox").appendChild(row);
+  }
+
+  function renderList() {
+    const sectorFilter = document.getElementById("filterSector").value;
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const box = document.getElementById("list");
+    box.innerHTML = "";
+
+    entries.forEach(([id, item]) => {
+      if (sectorFilter && item.sector !== sectorFilter) return;
+      const text = `${id} ${item.sector || ""} ${item.kind || ""} ${item.title || ""} ${item.label || ""}`.toLowerCase();
+      if (q && !text.includes(q)) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "item-btn" + (id === currentKey ? " active" : "");
+      const label = item.title || item.label || id;
+      const badge = item.kind === "feat" ? (item.pdw ? "50PDW" : "FEAT") : item.kind.toUpperCase();
+      btn.innerHTML = `<span><strong>${escapeHtml(id)}</strong> · ${escapeHtml(label)}</span><span class="small">${escapeHtml(badge)}</span>`;
+      btn.onclick = () => loadItemForm(id);
+      box.appendChild(btn);
+    });
+  }
+
+  function loadItemForm(id) {
+    const found = entries.find(([k]) => k === id);
+    if (!found) return;
+    currentKey = id;
+    const [, item] = found;
+
+    document.getElementById("formTitle").textContent = `Editando: ${id}`;
+    document.getElementById("fId").value = id;
+    document.getElementById("fKind").value = item.kind || "feat";
+    document.getElementById("fSector").value = item.sector || "global";
+    syncKindFields();
+
+    if (item.kind === "feat") {
+      document.getElementById("fPdw").value = String(Boolean(item.pdw));
+      document.getElementById("fTitle").value = item.title || "";
+      document.getElementById("fNote").value = item.note || "";
+      document.getElementById("fVideoUrl").value = item.videoUrl || "";
+      const box = document.getElementById("bulletsBox");
+      box.innerHTML = "";
+      (item.bullets || []).forEach(b => addBullet(b));
+    } else {
+      document.getElementById("fLabel").value = item.label || "";
+    }
+    renderList();
+  }
+
+  function newEntry() {
+    switchMode("items");
+    const sector = document.getElementById("filterSector").value || "global";
+    const prefix = sector === "global" ? "g" : sector.replace("sector", "s");
+    let n = 1;
+    while (entries.some(([k]) => k === `${prefix}-${n}`)) n++;
+    const newId = `${prefix}-${n}`;
+
+    entries.push([newId, {
+      sector,
+      kind: "feat",
+      title: "Nueva hazaña",
+      pdw: false,
+      bullets: [""],
+      note: "",
+      videoUrl: ""
+    }]);
+    loadItemForm(newId);
+    setStatus(`Creada ${newId}. Edita y pulsa "Aplicar cambios".`);
+  }
+
+  function applyItemForm() {
+    const newId = document.getElementById("fId").value.trim();
+    if (!newId) return alert("El ID no puede estar vacío.");
+
+    const duplicate = entries.some(([k]) => k === newId && k !== currentKey);
+    if (duplicate) return alert("Ya existe otra entrada con ese ID.");
+
+    const kind = document.getElementById("fKind").value;
+    const sector = document.getElementById("fSector").value;
+
+    let item;
+    if (kind === "feat") {
+      const bullets = [...document.querySelectorAll("#bulletsBox input")]
+        .map(i => i.value.trim())
+        .filter(Boolean);
+      item = {
+        sector,
+        kind: "feat",
+        title: document.getElementById("fTitle").value.trim() || "Sin título",
+        pdw: document.getElementById("fPdw").value === "true",
+        bullets,
+        note: document.getElementById("fNote").value.trim(),
+        videoUrl: document.getElementById("fVideoUrl").value.trim()
+      };
+    } else {
+      item = {
+        sector,
+        kind,
+        label: document.getElementById("fLabel").value.trim() || "Sin etiqueta"
+      };
+    }
+
+    const idx = entries.findIndex(([k]) => k === currentKey);
+    if (idx >= 0) entries[idx] = [newId, item];
+    else entries.push([newId, item]);
+    currentKey = newId;
+
+    renderList();
+    loadItemForm(newId);
+    setStatus("Cambios aplicados en memoria. Descarga o guarda datos-textos.js para publicar.");
+  }
+
+  function deleteCurrent() {
+    if (!currentKey) return;
+    if (!confirm(`¿Borrar "${currentKey}"?`)) return;
+    entries = entries.filter(([k]) => k !== currentKey);
+    currentKey = entries.length ? entries[0][0] : "";
+    renderList();
+    if (currentKey) loadItemForm(currentKey);
+    setStatus("Entrada eliminada en memoria.");
+  }
+
+  function loadMetaForm() {
+    const lore = meta.lore || {};
+    document.getElementById("mEvent").value = meta.event || "";
+    document.getElementById("mVersion").value = meta.version || "";
+    document.getElementById("mPdwNote").value = meta.pdwNote || "";
+    document.getElementById("mEpisode").value = lore.episode || "";
+    document.getElementById("mTitle").value = lore.title || "";
+    document.getElementById("mIntro").value = lore.intro || "";
+    document.getElementById("mParagraphs").value = (lore.paragraphs || []).join("\n");
+  }
+
+  function applyMetaForm() {
+    meta.event = document.getElementById("mEvent").value.trim();
+    meta.version = document.getElementById("mVersion").value.trim();
+    meta.pdwNote = document.getElementById("mPdwNote").value.trim();
+    meta.lore = {
+      intro: document.getElementById("mIntro").value,
+      episode: document.getElementById("mEpisode").value.trim(),
+      title: document.getElementById("mTitle").value,
+      paragraphs: document.getElementById("mParagraphs").value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean)
+    };
+    setStatus("Meta y Lore actualizados en memoria.");
+  }
+
+  function buildJSContent() {
+    const outMeta = {
+      ...meta,
+      updatedAt: new Date().toISOString().slice(0, 10)
+    };
+    const obj = Object.fromEntries(entries);
+    return `window.CONQUISTA_TEXTOS_META = ${JSON.stringify(outMeta, null, 2)};\n\nwindow.CONQUISTA_TEXTOS = ${JSON.stringify(obj, null, 2)};\n`;
+  }
+
+  function downloadJS() {
+    const blob = new Blob([buildJSContent()], { type: "application/javascript;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "datos-textos.js";
+    a.click();
+    setStatus("Descargado datos-textos.js. Reemplaza el archivo junto a index.html.");
+  }
+
+  async function saveDirect() {
+    if (!window.showSaveFilePicker) {
+      alert("Tu navegador no soporta guardado directo; usa 'Descargar datos-textos.js'.");
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: "datos-textos.js",
+          types: [{ description: "JavaScript", accept: { "application/javascript": [".js"] } }]
+        });
+      }
+      const writable = await fileHandle.createWritable();
+      await writable.write(buildJSContent());
+      await writable.close();
+      setStatus("datos-textos.js guardado directamente.");
+    } catch (e) {
+      if (e.name !== "AbortError") setStatus("No se pudo guardar directamente.");
+    }
+  }
+
+  renderList();
+  if (currentKey) loadItemForm(currentKey);
+</script>
+</body>
+</html>

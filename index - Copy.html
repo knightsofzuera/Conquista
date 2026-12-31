@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conquista 26 · Guía de Hazañas</title>
+<link rel="icon" type="image/png" sizes="128x128" href="./imagenes/icono.png">
+<link rel="apple-touch-icon" href="./imagenes/icono.png">
+
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: rgba(11, 14, 20, 0.16);
+    --surface-hover: #1c2331;
+    --border: #263042;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #f5b942;
+    --accent-soft: rgba(245, 185, 66, 0.14);
+    --blue: #58a6ff;
+    --blue-soft: rgba(88, 166, 255, 0.14);
+    --green: #3fb950;
+    --green-soft: rgba(63, 185, 80, 0.14);
+    --purple: #bc8cff;
+    --purple-soft: rgba(188, 140, 255, 0.14);
+    --red: #ff7b72;
+    --red-soft: rgba(255, 123, 114, 0.14);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(180deg, rgba(11, 14, 20, 0.42) 0%, rgba(11, 14, 20, 0.56) 55%, rgba(11, 14, 20, 0.72) 100%),
+      url("./imagenes/fondo26.avif");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: rgba(11, 14, 20, 0.18);
+    backdrop-filter: blur(2px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  header .title-block p {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    color: #c2cbd6;
+  }
+
+  header .stats-pill {
+    background: rgba(11, 14, 20, 0.20);
+    backdrop-filter: blur(6px);
+  }
+
+  .title-block h1 {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+
+  .title-block p {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .stats-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stats-pill strong {
+    color: var(--green);
+  }
+
+  .controls {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: rgba(11, 14, 20, 0.22);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0b0e14;
+    border-color: var(--accent);
+  }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--blue);
+  }
+
+  .toggle-pending {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .toggle-pending input {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+  }
+
+  .sector-section {
+    margin-bottom: 28px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .sector-section.hidden {
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sector-header h2 {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    font-size: 1.25rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sector-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .note-banner {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: #f8d486;
+  }
+
+  .feats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .feat-card {
+    background: var(--surface);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .feat-card:hover {
+    border-color: #3a4863;
+  }
+
+  .feat-card.completed {
+    border-color: rgba(63, 185, 80, 0.35);
+    background: linear-gradient(180deg, rgba(63, 185, 80, 0.05) 0%, var(--surface) 100%);
+  }
+
+  .feat-card.hidden-by-filter {
+    display: none;
+  }
+
+  .feat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .feat-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .tag {
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .tag-pdw {
+    background: var(--purple-soft);
+    color: var(--purple);
+    border: 1px solid rgba(188, 140, 255, 0.3);
+  }
+
+  .tag-done {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(63, 185, 80, 0.3);
+    cursor: pointer;
+  }
+
+  .tag-pending {
+    background: rgba(139, 148, 158, 0.12);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .feat-body {
+    font-size: 0.88rem;
+    color: #c9d1d9;
+  }
+
+  .feat-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .feat-body li {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .feat-body li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: bold;
+  }
+
+  .feat-note {
+    font-size: 0.83rem;
+    color: var(--accent);
+    background: rgba(245, 185, 66, 0.08);
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  .boss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .boss-box {
+    background: rgba(11, 14, 20, 0.18);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+
+  .boss-box h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .boss-box.miniboss h3 {
+    color: var(--blue);
+  }
+
+  .boss-box.finalboss h3 {
+    color: var(--red);
+  }
+
+  .boss-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+  }
+
+  .boss-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .status-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .status-toggle.done {
+    background: var(--green-soft);
+    border-color: rgba(63, 185, 80, 0.4);
+    color: var(--green);
+  }
+
+  .status-toggle.unknown {
+    background: var(--red-soft);
+    border-color: rgba(255, 123, 114, 0.4);
+    color: var(--red);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* STAR WARS CRAWL TAB */
+  .lore-stage {
+    scroll-margin-top: 90px;
+    position: relative;
+    width: 100%;
+    height: min(64vh, 560px);
+    min-height: 420px;
+    max-height: 560px;
+    background: radial-gradient(ellipse at 50% 25%, rgba(20, 28, 45, 0.88) 0%, rgba(5, 7, 11, 0.97) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+  }
+
+  .lore-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 25%, #ffffff, transparent),
+      radial-gradient(1.5px 1.5px at 35% 70%, rgba(255,255,255,0.85), transparent),
+      radial-gradient(1px 1px at 55% 18%, #ffffff, transparent),
+      radial-gradient(1.5px 1.5px at 78% 42%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 88% 80%, #ffffff, transparent),
+      radial-gradient(1px 1px at 22% 85%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 64% 62%, #ffffff, transparent),
+      radial-gradient(1px 1px at 45% 40%, rgba(255,255,255,0.8), transparent);
+    background-size: 320px 320px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .lore-fade-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 34%;
+    background: linear-gradient(180deg, rgba(6, 9, 14, 1) 0%, rgba(6, 9, 14, 0.88) 45%, rgba(6, 9, 14, 0.35) 78%, rgba(6, 9, 14, 0) 100%);
+    z-index: 8;
+    pointer-events: none;
+  }
+
+  .lore-intro {
+    position: absolute;
+    z-index: 6;
+    color: #4bd5ee;
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+    font-weight: 500;
+    text-align: center;
+    padding: 0 24px;
+    opacity: 0;
+    animation: loreIntroFade 4.2s ease-in-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes loreIntroFade {
+    0% { opacity: 0; }
+    18% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .lore-perspective {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    perspective: 320px;
+    perspective-origin: 50% 25%;
+    overflow: hidden;
+  }
+
+  .lore-crawl {
+    position: relative;
+    top: 100%;
+    width: min(86%, 680px);
+    color: #f5b942;
+    font-weight: 700;
+    font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+    line-height: 1.65;
+    text-align: justify;
+    transform-origin: 50% 25%;
+    animation: starWarsCrawl 30s linear 3.8s forwards;
+  }
+
+  .lore-crawl.paused {
+    animation-play-state: paused;
+  }
+
+  .lore-crawl .crawl-header {
+    text-align: center;
+    margin-bottom: 1.6em;
+  }
+
+  .lore-crawl .crawl-logo {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    letter-spacing: 0.14em;
+    color: #f5b942;
+    text-shadow: 0 0 14px rgba(245, 185, 66, 0.35);
+    line-height: 1.15;
+    margin-bottom: 0.35em;
+  }
+
+  .lore-crawl .crawl-episode {
+    font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.2em;
+  }
+
+  .lore-crawl .crawl-title {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .lore-crawl p {
+    margin-bottom: 1.35em;
+  }
+
+  @keyframes starWarsCrawl {
+    0% {
+      top: 96%;
+      opacity: 1;
+      transform: rotateX(26deg) translateZ(0);
+    }
+    75% {
+      opacity: 1;
+    }
+    96% {
+      opacity: 0.15;
+    }
+    100% {
+      top: -260%;
+      opacity: 0;
+      transform: rotateX(26deg) translateZ(-520px);
+    }
+  }
+
+  .lore-controls {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    z-index: 15;
+    display: flex;
+    gap: 8px;
+  }
+
+  .lore-btn {
+    background: rgba(11, 14, 20, 0.78);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .lore-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .feat-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  color: #79c0ff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.feat-video-link:hover {
+  background: rgba(88, 166, 255, 0.22);
+  border-color: #58a6ff;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>Conquista 26 · Guía de Hazañas</h1>
+      <p>Referencia rápida por sectores, escuadrones recomendados y jefes</p>
+    </div>
+    <div class="stats-pill">
+      <span>Progreso marcado: <strong id="progress-counter">0 / 0</strong></span>
+      <button onclick="resetProgress()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;text-decoration:underline;">Reiniciar</button>
+    </div>
+  </header>
+
+  <div class="controls" style="flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+    <div class="filter-tabs" id="sector-tabs">
+      <button class="tab-btn active" data-sector="lore">Lore</button>
+   <!--   <button class="tab-btn" data-sector="all">Todos</button> -->
+      <button class="tab-btn" data-sector="global">Globales</button>
+      <button class="tab-btn" data-sector="sector1">Sector 1</button>
+      <button class="tab-btn" data-sector="sector2">Sector 2</button>
+      <button class="tab-btn" data-sector="sector3">Sector 3</button>
+      <button class="tab-btn" data-sector="sector4">Sector 4</button>
+      <button class="tab-btn" data-sector="sector5">Sector 5</button>
+    </div>
+    <label class="toggle-pending">
+      <input type="checkbox" id="only-pending">
+      Solo pendientes
+    </label>
+  </div>
+
+  <!-- LORE (STAR WARS CRAWL) -->
+  <section class="sector-section" data-sector="lore" id="lore-section">
+    <div class="sector-header">
+      <h2>Lore · Conquista <span class="sector-badge">Introducción</span></h2>
+    </div>
+    <div class="lore-stage" id="lore-stage">
+      <div class="lore-stars"></div>
+      <div class="lore-fade-top"></div>
+      <div class="lore-intro" id="lore-intro">
+        Hace mucho tiempo en una galaxia muy,<br>muy lejana....
+      </div>
+      <div class="lore-perspective">
+        <div class="lore-crawl" id="lore-crawl"> 
+          <div class="crawl-header">
+            <div class="crawl-logo">STAR WARS</div>
+            <div class="crawl-episode">CONQUISTA XXVI</div>
+            <div class="crawl-title">BIB FORTUNA:<br>LA SOMBRA DEL TRONO</div>
+          </div>
+          <p>¡La galaxia se encuentra en una encrucijada! Tras la caída del Imperio Galáctico y la dramática muerte de Jabba el Hutt en las arenas de Tatooine, un peligroso vacío de poder se ha extendido por los dominios del Borde Exterior.</p>
+          <p>En medio del caos y las traiciones del inframundo, el astuto mayordomo twi'lek BIB FORTUNA ha sobrevivido contra todo pronóstico. Dejando atrás su papel como simple sirviente a la sombra, ha reclamado el antiguo palacio de su amo y se ha autoproclamado nuevo señor del crimen en el desierto.</p>
+          <p>Aunque se vislumbra el inmenso poder que ha acumulado mediante el miedo y los sobornos, el destino del trono de Tatooine es más complejo.</p>
+          <p>Lejos de asegurar la lealtad de los sindicatos y consolidar su imperio, consciente de que en las arenas nadie perdona la debilidad, Fortuna se encuentra en la encrucijada más difícil de su vida: mantener su frágil reinado mediante la intriga o enfrentarse a los fantasmas del pasado que regresan para reclamar lo que les pertenece....</p>
+        </div>
+      </div>
+      <div class="lore-controls">
+        <button class="lore-btn" id="lore-pause-btn" onclick="toggleLorePause()">⏸ Pausar</button>
+        <button class="lore-btn" onclick="restartLoreCrawl()">↻ Repetir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBALES -->
+  <section class="sector-section" data-sector="global">
+    <div class="sector-header">
+      <h2>Hazañas Globales <span class="sector-badge">Todas</span></h2>
+    </div>
+
+    <div class="note-banner">
+      <strong>Nota Disco 50PDW:</strong> Con Padawan Obi-Wan teniendo más del 50% de estamina haciendo una habilidad especial.
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="g-1">
+        <div class="feat-top">
+          <div class="feat-title">Derrota a 250 enemigos en el camino de Oz</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Progreso acumulativo a lo largo de toda la Conquista.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-2">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Preparado (Prepared) 100 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Líder:</strong> Dash Rendar.</li>
+            <li><strong>Básicos:</strong> Joven Han Solo.</li>
+            <li><strong>Especiales:</strong> Joven Han Solo, Joven Lando.</li>
+            <li><strong>Pasivas:</strong> Jaxxon, L3-37, Qi’ra, Joven Lando, (Vandor Chewbacca ó L3-37).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-3">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Tenacidad (Tenacity Up) 100 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>JML 2ª esp., Kelleran Beq (pasiva condicionada), Padawan Obi-Wan, Shaak Ti (1ª esp. sobre apoyos o sanadores) y Gran Maestro Yoda reparte.</li>
+            <li>Ahsoka 2ª esp., Ezra (Espectro) pasiva, Hera Syndulla pasiva.</li>
+            <li>Gran Inquisidor 2ª especial con 6 purgas.</li>
+            <li>Amidala, MQG, Pdw, Yoda , Shaak Ti.</li>
+            <li>Revan, Yoda, Bastila, Jolee, Shaak Ti.</li>
+            <li>Cere Junda, Cal Kestis (Poncho), KRU, Malicos y Fulcrum.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 20 batallas con escuadrón completo de Nueva República</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Todos los miembros del equipo deben tener la etiqueta <em>Nueva República</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-5">
+        <div class="feat-top">
+          <div class="feat-title">Gana 20 batallas con Soldado de Asalto (Prototipo) sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>También aparece como requisito en el Boss del Sector 3.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-6">
+        <div class="feat-top">
+          <div class="feat-title">Completa 1 batalla con consumible: Complemento de enfriamiento</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Relacionada con la hazaña anterior de Soldado de Asalto (Prototipo).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-7">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Entrenamiento del Maestro Oscuro 30 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Voz en auge:</strong> 2ª especial y pasivas.</li>
+          </ul>
+          <div class="feat-note">En Sector 2 tendrás que hacer batallas con Siths, aprovecha ahí.<br>En Sector 3 tendrás que hacer batallas con Yoda oscuro como hazaña.</div>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="g-8">
+        <div class="feat-top">
+          <div class="feat-title">Intenta invocar aliados para asistir con Voz Retumbante 60 veces (consumible anterior, Voz en auge)</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Equipa el disco/consumible y acumula intentos de llamar a aliados a asistir.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 1 -->
+    <section class="sector-section" data-sector="sector1">
+    <div class="sector-header">
+      <h2>Sector 1 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s1-1">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Precisión (Accuracy Up) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Con la 3ª habilidad del Bombardero Gungan.</li>
+            <li>JML, Bastila Shan (2ª a Yoda que reparte), Cere (básico), Padawan Obi-Wan: dar asistencias a Cere y PDW especiales y Yoda repartiendo <span style="color: var(--accent); font-weight: 600;">vs Mandalorianos de Carth Onasi (hecho en una batalla).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s1-2">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Desmoralizado (Demoralized) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>El Extraño (The Stranger):</strong> cuando derrotas a un enemigo que no sea Leyenda, 2ª especial (chunga de hacer).</li>
+            <li><strong>Yoda oscuro:</strong> todos los aliados Sith con un Gungan de líder y contra enemigos que no sean Leyendas.</li>
+            <li><strong>Vader quemado:</strong> solo si está Anakin en el equipo contrario.</li>
+            <li><strong>Moff Gideon:</strong> pasiva al empezar la batalla se lo pone a todos los enemigos.</li>
+            <li> <strong>Equipo múltiple:</strong> Ahsoka, Cere , Mara, Yoda Oscuro y Mof Gideon. hace varias</li>
+            <li> <strong><span style="color: var(--accent); font-weight: 600;"> Posible en una batalla: </strong></span> <br> Djj, Yoda Oscuro, Malak, Bastila Caida y Darth Talon. <br> Discos si es posible: Información solida y Fortificado.  <br>  En el nodo del Miniboss de Dash: 1ª especial DJJ sobre Dash, y a partir de ahí, todo básicos menos Yoda Oscuro </li>
+            <a class="feat-video-link" href="https://youtu.be/luyGSXJnvhE?si=udUjJXE6LeUXEr4-" target="_blank" rel="noopener noreferrer">
+            <span>▶</span> Ver vídeo
+            </a>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s1-3">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con Mara Jade Skywalker sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Asegúrate de que llegue viva al final del combate.</li>
+            <li>Aprovechad para hacer un equipo Nueva Republica para hazaña Global</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s1-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con escuadrón completo de Mercenarios</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Equipo completo con etiqueta <em>Mercenario</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 1</h3>
+        <div class="boss-item" data-id="s1-mb1">
+          <span>Gana con Cobb Vanth en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s1-mb2">
+          <span>Gana con un escuadrón completo BSI</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 1</h3>
+        <div class="boss-item" data-id="s1-b1">
+          <span>Gana con Ranger Adelphi sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s1-b2">
+          <span>Gana con Cad Bane y Aurra Sing sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 2 -->
+  <section class="sector-section" data-sector="sector2">
+    <div class="sector-header">
+      <h2>Sector 2 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s2-1">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con escuadrón completo de unidades Sith</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>5 unidades con etiqueta <em>Sith</em>.</li>
+          </ul>
+          <div class="feat-note">Aprovecha para avanzar simultáneamente en la hazaña global de Entrenamiento del Maestro Oscuro.</div>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s2-2">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Plaga (Plague) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Líder Madre Talzin 1ª especial y después básicos; Merrin 1ª, 2ª y 3ª si derrota algún enemigo. Probad en Mini Boss o Boss para tener más tiempo y poned un tanque potente (Malak, Malgus) para aguantar más.</li>
+            <li><strong>Equipo 1:</strong> JML, Wat Tambor, Talzin, Merrin y Zombi.</li>
+            <li><strong>Equipo 2:</strong> Talzin, Daka, Merrin, Zombi y Asajj en nodo bonus contra Mon Mothma o contra Ithano (1 batalla) en auto dirigido.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s2-3">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Reducción de Velocidad (Speed Down) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Cal Kestis (Poncho) básica y 3ª, 50PDW, CLS básico, Reina Amidala 2ª, Night Trooper (si tiene plaga usando básico), Bastila Caída, Gungans (Boss Nass), Nute Gunray 2ª, Hunter Mercenario 1ª.</li>
+            <li><strong>Equipo:</strong> Reina Amidala, Maestro Qui-Gon, Padawan Obi-Wan + República Galáctica.</li>
+          <li> Rey, Baby Cal, Kestis, Cincos y Luke prototipo (asi haces la hazaña tambien de victorias con Luke prototipo vivo) </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s2-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con Starkiller (Prototipo) sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Mantén vivo a Starkiller (Prototipo) al finalizar la batalla.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 2</h3>
+        <div class="boss-item" data-id="s2-mb1">
+          <span>Gana con un escuadrón completo de Lado Luminoso</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s2-mb2">
+          <span>Gana con el Comandante Nieves sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 2</h3>
+        <div class="boss-item" data-id="s2-b1">
+          <span>Gana con Jaxxon sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s2-b2">
+          <span>Gana con Asesina Sith y Merodeador Sith en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 3 -->
+  <section class="sector-section" data-sector="sector3">
+    <div class="sector-header">
+      <h2>Sector 3 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s3-1">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Bloqueo de Habilidades (Ability Block) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Imperio:</strong> Palpatine / Darth Vader (básico y 1ª) / Tarkin / Mara Jade / Thrawn.</li>
+            <li><strong>Sith:</strong> Bastila Caída 1ª, Malgus 2ª, Traya 2ª, Dooku 1ª, Lord Vader 3ª.</li>
+            <li><strong>Krennic líder:</strong> Thrawn, Darth Vader, Piloto Caza TIE + tanque (pasiva líder si el enemigo está atenuado y recibe crítico).</li>
+            <li><strong>Inquisidores:</strong> Gran Inquisidor 2ª, 8º Hermano 3ª (+3 purgas) y 7ª Hermana 2ª (+2 purgas).</li>
+            <li><strong>Jedi:</strong> JML, Mace Windu, Viejo Ben, Guardia y Bastila.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s3-2">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Inmunidad a Potenciadores (Buff Immunity) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>JML, Caballero Jedi Luke, Bastila 1ª y 2ª esp. + Satele y Shaak Ti.</li>
+            <li>Equipo General Grievous con B2 (o equipo Separatista con B2).</li>
+            <li>Vader, Maul, Piloto TIE, Piett y Tarkin.</li>
+            <li>Leia, Cassian, ROLO, Capitán Rex y Mon Mothma.</li>
+            <li>Reina Amidala, PDW, MQG, Yoda + 1.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s3-3">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir “En fuga” 30 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Grogu y Anzellanos 2ª especial; el resto de Nueva República en pasiva, y Carson Teva líder cuando los Nueva República contraatacan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s3-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con Yoda (Visión del Lado Oscuro) sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Aprovecha para avanzar simultáneamente en la hazaña global de <em>Entrenamiento del Maestro Oscuro</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 3</h3>
+        <div class="boss-item" data-id="s3-mb1">
+          <span>Gana con Soldado Asalto (Prototipo)  sobreviviendo</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s3-b2">
+          <span>Gana con Leia (Jedi) en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 3</h3>
+        <div class="boss-item" data-id="s3-b1">
+          <span>Gana con Mando y Grogu en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s3-mb2">
+          <span>Gana con Baylan Skoll en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 4 -->
+  <section class="sector-section" data-sector="sector4">
+    <div class="sector-header">
+      <h2>Sector 4 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s4-1">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Cegar (Blind) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Jabba el Hutt.</li>
+            <li>Ben Solo 1ª esp., Caballero Jedi Luke 1ª esp., Chewpio (Mochis) 1ª esp.</li>
+            <li>Ezra 1ª esp., Hera Syndulla 1ª esp.</li>
+            <li>JML, Chewpio 1ª esp., Wat Tambor, Caballero Jedi Luke + 1.</li>
+            <li>Jar Jar pasiva (Gungans).</li>
+            <li>Malgus, Malak, Wat Tambor, Chewpio, IG-12 y Grogu (hecho en 2 batallas). <br> 
+              <div class="feat-note">Tambien haces los 50 aumentos de daño crítico en una batalla contra GG.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s4-2">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Daño Crítico (Critical Damage Up) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Personajes clave:</strong> 50PDW, MQG 3ª, Han Solo 3ª, CAT 3ª, Yoda (pasiva y reparte), Dash (pasiva), Reva 3ª, Gran Inquisidor 2ª.</li>
+            <li><strong>Equipo 1:</strong> Reina Amidala, MQG, PDW, Yoda y Kelleran Beq.</li>
+            <li><strong>Equipo 2:</strong> Dark Moff Gideon, Enoch 1ª, Peridea, Night Trooper 3ª, Soldado Explorador.</li>
+            <li><strong>Equipo 3:</strong> JML, 50PDW, Revan, Yoda, Ermitaño Yoda.</li>
+            <li><strong>Equipo 4:</strong> Dash, Han, Chewbacca, Vandor, IG-88.</li>
+            <li><strong>Equipo 5:</strong> Rey, Cal Kestis, Dash, 50R-T y Ben Solo (haces 3 hazañas a la vez).</li>
+            <li><strong>Equipo 6 y 7:</strong> CLS / Gungans.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s4-3">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Réplica (Riposte) 25 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Conde Dooku 2ª esp., Cal Kestis especial defensa, Omega Fugitiva 2ª esp., Batcher 1ª esp. (bloquea habilidad), Maestro Jedi Mace Windu, Shin Hati 2ª esp., Ezra 1ª esp. (si todos son Espectros).</li>
+            <li><strong>Remesa Nueva:</strong> En nodo bonus de Mon Mothma, 2ª esp. de Omega con consumible de refrigeración sale rápido (no ganar si usas el consumible para conservarlo).</li>
+            <li><strong>Nueva República:</strong> Carson Líder, Basicas (Represalia a todos NR) y Adelphi (pasiva). Si obtienen Represalia, tienen Replica.</li>
+            <li><strong>Remesa Vieja:</strong> Sustituyendo a Omega por Omega Fugitiva, (Echo debe ser muy rápido; cambiar mods por los de Leyendas si hace falta).
+            <div class="feat-note">Hacerlo en el Mini Boss, que si no matais a Cobb Vanth, Va aguantando. Preferible con consumible de enfriamiento</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s4-4">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con El Ronin sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Acompáñalo con Yoda oscuro para seguir sumando progreso en las hazañas globales.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 4</h3>
+        <div class="boss-item" data-id="s4-mb1">
+          <span>Gana con Embo y Keibu en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s4-mb2">
+          <span>Gana con un escuadrón completo de la Antigua República</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 4</h3>
+        <div class="boss-item" data-id="s4-b1">
+          <span>Gana con Droide B1 mercenario en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s4-b2">
+          <span>Gana con un escuadrón completo de Mandalorianos</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 5 -->
+  <section class="sector-section" data-sector="sector5">
+    <div class="sector-header">
+      <h2>Sector 5 <span class="sector-badge">Hazañas y Jefes</span></h2>
+    </div>
+
+    <div class="feats-grid">
+      <div class="feat-card" data-id="s5-1">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Hemorragia (Bleed) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Básicos:</strong> Embo y Keibu, Spidermaul, Rotta el Hutt.</li>
+            <li><strong>Especiales:</strong> Batcher 2ª esp., Darth Jar Jar 2ª esp., Spidermaul (ambas especiales), Rotta 2ª esp., El Ronin.</li>
+            <li><strong>Pasiva:</strong> Brutus.</li>
+            <li><strong><div class="feat-note">Equipo para las tres hazañas:</strong> Rotta, Boba Fett, Greedo, Guarda Gamorrano y Cad Bane</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s5-2">
+        <div class="feat-top">
+          <div class="feat-title">Gana 10 batallas con al menos 1 Luminoso y 1 Oscuro sobreviviendo</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>No hay más palabras, señorías.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s5-3">
+        <div class="feat-top">
+          <div class="feat-title">Obtén Aumento de Potencia (Potency Up) 50 veces</div>
+          <div class="tags">
+            <span class="tag tag-pdw">50PDW</span>
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li>Mon Mothma líder, C-3PO 2ª, Kyle Katarn 2ª, Viejo Ben 1ª, Capitán Rex 1ª.</li>
+            <li>JML con Viejo Ben usando básica, Kyle Katarn 2ª, C-3PO 2ª.</li>
+            <li>Remesa Vieja.</li>
+            <li>Geonosianos.</li>
+            <li>Reina Amidala, PDW, MQG, Yoda + C-3PO especial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat-card" data-id="s5-4">
+        <div class="feat-top">
+          <div class="feat-title">Intenta infligir Destino Compartido (Shared Fate) 10 veces</div>
+          <div class="tags">
+            <span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>
+          </div>
+        </div>
+        <div class="feat-body">
+          <ul>
+            <li><strong>Starkiller (Prototipo):</strong> 1ª habilidad especial.</li><br>
+            <div class="feat-note"> Tiene que ser con CLS de líder y todos los aliados rebeldes. Hacerlo en el Mini Boss o el Boss Final, para que dure más. Preferible con consumible de enfriamiento</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-grid">
+      <div class="boss-box miniboss">
+        <h3>Mini Boss · Sector 5</h3>
+        <div class="boss-item" data-id="s5-mb1">
+          <span>Gana con escuadrón completo de Remesa Mala</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s5-mb2">
+          <span>Gana con Darth Jar Jar en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+      <div class="boss-box finalboss">
+        <h3>Boss · Sector 5</h3>
+        <div class="boss-item" data-id="s5-b1">
+          <span>Gana con escuadrón completo del Lado Oscuro</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+        <div class="boss-item" data-id="s5-b2">
+          <span>Gana con Rotta el Hutt en tu escuadrón</span>
+          <button class="status-toggle" onclick="cycleBoss(this)">Pendiente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="empty-state" id="empty-state">
+    No se encontraron hazañas que coincidan con tu búsqueda o filtro actual.
+  </div>
+
+  <footer style="color: #38bdf8; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.3px;">
+    ✦ Frecuencia Segura Establecida • Knights of Zuera
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.sector-section');
+  const onlyPendingCheckbox = document.getElementById('only-pending');
+  const emptyState = document.getElementById('empty-state');
+
+  let activeSector = 'lore';
+
+  <script src="./datos-textos_6.js"></script>
+<script>
+  function hydrateFromData() {
+    const meta = window.CONQUISTA_TEXTOS_META;
+    const data = window.CONQUISTA_TEXTOS;
+    if (!data) return;
+
+    if (meta?.pdwNote) {
+      const banner = document.querySelector('[data-sector="global"] .note-banner');
+      if (banner) banner.innerHTML = `<strong>Nota Disco 50PDW:</strong> ${meta.pdwNote}`;
+    }
+
+    if (meta?.lore) {
+      const intro = document.getElementById('lore-intro');
+      const crawl = document.getElementById('lore-crawl');
+      if (intro && meta.lore.intro) intro.innerHTML = meta.lore.intro.replace(/\n/g, '<br>');
+      if (crawl) {
+        const ep = crawl.querySelector('.crawl-episode');
+        const ti = crawl.querySelector('.crawl-title');
+        if (ep && meta.lore.episode) ep.textContent = meta.lore.episode;
+        if (ti && meta.lore.title) ti.innerHTML = meta.lore.title.replace(/\n/g, '<br>');
+        const ps = crawl.querySelectorAll('p');
+        (meta.lore.paragraphs || []).forEach((txt, i) => { if (ps[i]) ps[i].textContent = txt; });
+      }
+    }
+
+    document.querySelectorAll('.feat-card').forEach(card => {
+      const item = data[card.dataset.id];
+      if (!item || item.kind !== 'feat') return;
+
+      const titleEl = card.querySelector('.feat-title');
+      if (titleEl) titleEl.textContent = item.title;
+
+      const tagsEl = card.querySelector('.tags');
+      if (tagsEl) {
+        const isDone = card.classList.contains('completed');
+        const pdwTag = item.pdw ? '<span class="tag tag-pdw">50PDW</span>' : '';
+        const stateTag = isDone
+          ? '<span class="tag tag-done" onclick="toggleCard(this)">✔ Hecha</span>'
+          : '<span class="tag tag-pending" onclick="toggleCard(this)">Pendiente</span>';
+        tagsEl.innerHTML = pdwTag + stateTag;
+      }
+
+      const bodyEl = card.querySelector('.feat-body');
+      if (bodyEl) {
+        const lis = (item.bullets || []).map(b => `<li>${b}</li>`).join('');
+        const noteHtml = item.note ? `<div class="feat-note">${item.note}</div>` : '';
+        const videoHtml = item.videoUrl
+          ? `<a class="feat-video-link" href="${item.videoUrl}" target="_blank" rel="noopener noreferrer"><span>▶</span> Ver vídeo</a>`
+          : '';
+        bodyEl.innerHTML = `<ul>${lis}</ul>${noteHtml}${videoHtml}`;
+      }
+    });
+
+    document.querySelectorAll('.boss-item').forEach(row => {
+      const item = data[row.dataset.id];
+      if (!item) return;
+      const span = row.querySelector('span');
+      if (span && item.label) span.textContent = item.label;
+    });
+  }
+
+  hydrateFromData();
+  loadSavedState();
+  applyFilters();
+</script>
+
+  function loadSavedState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('conquista26_state') || '{}');
+      document.querySelectorAll('.feat-card').forEach(card => {
+        const id = card.dataset.id;
+        if (saved[id] !== undefined) {
+          setCardDone(card, saved[id]);
+        }
+      });
+      document.querySelectorAll('.boss-item').forEach(item => {
+        const id = item.dataset.id;
+        if (saved[id]) {
+          const btn = item.querySelector('.status-toggle');
+          btn.textContent = saved[id].text;
+          btn.className = 'status-toggle ' + saved[id].cls;
+        }
+      });
+    } catch (e) {}
+    updateCounter();
+  }
+
+  function saveState() {
+    try {
+      const state = {};
+      document.querySelectorAll('.feat-card').forEach(card => {
+        state[card.dataset.id] = card.classList.contains('completed');
+      });
+      document.querySelectorAll('.boss-item').forEach(item => {
+        const btn = item.querySelector('.status-toggle');
+        state[item.dataset.id] = {
+          text: btn.textContent,
+          cls: btn.classList.contains('done') ? 'done' : (btn.classList.contains('unknown') ? 'unknown' : '')
+        };
+      });
+      localStorage.setItem('conquista26_state', JSON.stringify(state));
+    } catch (e) {}
+    updateCounter();
+  }
+
+  function setCardDone(card, isDone) {
+    const tag = card.querySelector('.tag-done, .tag-pending');
+    if (isDone) {
+      card.classList.add('completed');
+      tag.className = 'tag tag-done';
+      tag.textContent = '✔ Hecha';
+    } else {
+      card.classList.remove('completed');
+      tag.className = 'tag tag-pending';
+      tag.textContent = 'Pendiente';
+    }
+  }
+
+  function toggleCard(el) {
+    const card = el.closest('.feat-card');
+    setCardDone(card, !card.classList.contains('completed'));
+    saveState();
+    applyFilters();
+  }
+
+  function cycleBoss(btn) {
+    if (btn.classList.contains('done')) {
+      btn.className = 'status-toggle';
+      btn.textContent = 'Pendiente';
+    } else {
+      btn.className = 'status-toggle done';
+      btn.textContent = '✔';
+    }
+    saveState();
+    applyFilters();
+  }
+
+  function resetProgress() {
+    localStorage.removeItem('conquista26_state');
+    location.reload();
+  }
+
+  function updateCounter() {
+    const total = document.querySelectorAll('.feat-card').length + document.querySelectorAll('.boss-item').length;
+    const doneCards = document.querySelectorAll('.feat-card.completed').length;
+    const doneBosses = document.querySelectorAll('.boss-item .status-toggle.done').length;
+    document.getElementById('progress-counter').textContent = `${doneCards + doneBosses} / ${total}`;
+  }
+
+  function applyFilters() {
+    const onlyPending = onlyPendingCheckbox.checked;
+    let visibleSections = 0;
+
+    sections.forEach(sec => {
+      const secName = sec.dataset.sector;
+      if (secName === 'lore') {
+        if (activeSector === 'lore') {
+          sec.classList.remove('hidden');
+          visibleSections++;
+        } else {
+          sec.classList.add('hidden');
+        }
+        return;
+      }
+      const sectorMatch = (activeSector === 'all' || activeSector === secName);
+
+      if (!sectorMatch) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      let visibleItemsInSec = 0;
+
+      sec.querySelectorAll('.feat-card').forEach(card => {
+        const isDone = card.classList.contains('completed');
+        const matchesPending = !onlyPending || !isDone;
+
+        if (matchesPending) {
+          card.classList.remove('hidden-by-filter');
+          visibleItemsInSec++;
+        } else {
+          card.classList.add('hidden-by-filter');
+        }
+      });
+
+      sec.querySelectorAll('.boss-item').forEach(item => {
+        const isDone = item.querySelector('.status-toggle').classList.contains('done');
+        const matchesPending = !onlyPending || !isDone;
+
+        if (matchesPending) {
+          item.style.display = 'flex';
+          visibleItemsInSec++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (visibleItemsInSec > 0) {
+        sec.classList.remove('hidden');
+        visibleSections++;
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+
+    emptyState.style.display = visibleSections === 0 ? 'block' : 'none';
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSector = btn.dataset.sector;
+      applyFilters();
+      if (activeSector === 'lore') {
+        restartLoreCrawl();
+        const loreStage = document.getElementById('lore-stage');
+        if (loreStage) {
+          requestAnimationFrame(() => {
+            const rect = loreStage.getBoundingClientRect();
+            const targetY = window.scrollY + rect.top - Math.max(20, (window.innerHeight - rect.height) / 2);
+            window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+          });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  onlyPendingCheckbox.addEventListener('change', applyFilters);
+
+
+  function restartLoreCrawl() {
+    const intro = document.getElementById('lore-intro');
+    const crawl = document.getElementById('lore-crawl');
+    const pauseBtn = document.getElementById('lore-pause-btn');
+    if (!intro || !crawl) return;
+
+    intro.style.animation = 'none';
+    crawl.style.animation = 'none';
+    crawl.classList.remove('paused');
+    if (pauseBtn) pauseBtn.textContent = '⏸ Pausar';
+
+    void intro.offsetWidth;
+    void crawl.offsetWidth;
+
+    intro.style.animation = '';
+    crawl.style.animation = '';
+  }
+
+  function toggleLorePause() {
+    const crawl = document.getElementById('lore-crawl');
+    const pauseBtn = document.getElementById('lore-pause-btn');
+    if (!crawl || !pauseBtn) return;
+
+    const isPaused = crawl.classList.toggle('paused');
+    pauseBtn.textContent = isPaused ? '▶ Reanudar' : '⏸ Pausar';
+  }
+
+  loadSavedState();
+  applyFilters();
+  if (activeSector === 'lore') {
+    const loreStage = document.getElementById('lore-stage');
+    if (loreStage) {
+      requestAnimationFrame(() => {
+        const rect = loreStage.getBoundingClientRect();
+        const targetY = window.scrollY + rect.top - Math.max(20, (window.innerHeight - rect.height) / 2);
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'instant' });
+      });
+    }
+  }
+</script>
+<script src="./version.js"></script>
+<script src="./feat-images.js" defer></script>
+
+</body>
+</html>

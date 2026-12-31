@@ -3,14 +3,6 @@
   const EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
   const ASSET_VER = String(window.CONQUISTA_ASSET_VER || "").trim();
 
-  // IDs válidos en minúsculas y con guion: g-1..g-8 y s1-1..s5-4
-  const VALID_IDS = new Set([
-    ...Array.from({ length: 8 }, (_, i) => `g-${i + 1}`),
-    ...Array.from({ length: 5 }, (_, s) =>
-      Array.from({ length: 4 }, (_, f) => `s${s + 1}-${f + 1}`)
-    ).flat(),
-  ]);
-
   function withAssetVersion(url) {
     if (!ASSET_VER) return url;
     const sep = url.includes("?") ? "&" : "?";
@@ -161,7 +153,7 @@
   }
 
   function normalizeId(rawId) {
-    return rawId.trim().toLowerCase();
+    return String(rawId || "").trim().toLowerCase();
   }
 
   function tryLoadImage(boxEl, imgEl, id, extIndex = 0) {
@@ -193,7 +185,7 @@
   function mountDirectImages() {
     document.querySelectorAll(".feat-card[data-id]").forEach((card) => {
       const id = normalizeId(card.dataset.id);
-      if (!VALID_IDS.has(id) || card.querySelector(".feat-img-box")) return;
+      if (!id || card.querySelector(".feat-img-box")) return;
 
       const box = document.createElement("div");
       box.className = "feat-img-box";
@@ -208,6 +200,8 @@
       tryLoadImage(box, img, id, 0);
     });
   }
+
+  window.ConquistaFeatImages = { mount: mountDirectImages };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mountDirectImages);
