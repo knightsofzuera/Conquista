@@ -1,1 +1,1 @@
-window.CONQUISTA_ASSET_VER = "2026-q1"; // Cambia esto cada trimestre (p. ej. "2026-q2")
+window.CONQUISTA_ASSET_VER = "2026-q1-2"; // Cambia esto cada trimestre (p. ej. "2026-q2")
